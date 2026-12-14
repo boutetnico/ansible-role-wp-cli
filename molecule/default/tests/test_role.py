@@ -19,7 +19,7 @@ def test_wp_cli_is_installed(host, path, username, groupname, mode):
 def test_wp_cli_is_executable(host):
     cmd = host.run("wp --version --allow-root")
     assert cmd.rc == 0
-    assert "WP-CLI" in cmd.stdout
+    assert cmd.stdout.strip() == "WP-CLI 3.0.1"
 
 
 def test_wp_cli_info_command(host):

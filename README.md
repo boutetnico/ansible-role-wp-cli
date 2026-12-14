@@ -22,10 +22,10 @@ Supported Platforms
 Role Variables
 --------------
 
-| Variable            | Required | Default             | Choices   | Comments                                 |
-|---------------------|----------|---------------------|-----------|------------------------------------------|
-| wp_cli_path         | true     | `/usr/local/bin/wp` | string    |                                          |
-| wp_cli_keep_updated | true     | `false`             | bool      |                                          |
+| Variable       | Required | Default             | Choices | Comments                                                                              |
+|----------------|----------|---------------------|---------|---------------------------------------------------------------------------------------|
+| wp_cli_path    | true     | `/usr/local/bin/wp` | string  |                                                                                       |
+| wp_cli_version | true     | `3.0.1`             | string  | See [releases](https://github.com/wp-cli/wp-cli/releases). Change it to up/downgrade. |
 
 Dependencies
 ------------

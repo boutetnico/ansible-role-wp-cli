@@ -1,24 +1,11 @@
 ---
-- name: Check if wp-cli is already installed
-  ansible.builtin.stat:
-    path: "{{ wp_cli_path }}"
-  register: _wp_cli
-
-- name: Download wp-cli package
+- name: Install wp-cli
   ansible.builtin.get_url:
-    dest: /tmp/wp-cli.phar
+    checksum: "sha512:{{ _wp_cli_url }}.sha512"
+    dest: "{{ wp_cli_path }}"
+    group: root
     mode: "0755"
-    url: https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-  when: not _wp_cli.stat.exists
-
-- name: Move wp-cli into its final location
-  ansible.builtin.command: mv /tmp/wp-cli.phar {{ wp_cli_path }}
-  args:
-    creates: "{{ wp_cli_path }}"
-  when: not _wp_cli.stat.exists
-
-- name: Update wp-cli to latest version (if configured)
-  ansible.builtin.command: php {{ wp_cli_path }} cli update --yes
-  register: wp_cli_update
-  changed_when: "'WordPress updated successfully' in wp_cli_update.stdout"
-  when: wp_cli_keep_updated | bool
+    owner: root
+    url: "{{ _wp_cli_url }}"
+  vars:
+    _wp_cli_url: "https://github.com/wp-cli/wp-cli/releases/download/v{{ wp_cli_version }}/wp-cli-{{ wp_cli_version }}.phar"
